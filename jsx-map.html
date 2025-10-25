@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            ul {
+                padding: 0;
+            }
+            li {
+                list-style: none;
+                background-color: #f2f4f6;
+                margin: 8px 0;
+                padding: 12px 16px;
+                border-radius: 6px;
+            }
+            .completed {
+                text-decoration: line-through;
+                color: gray;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script
+            crossorigin
+            src="https://unpkg.com/react@18/umd/react.development.js"
+        ></script>
+        <script
+            crossorigin
+            src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+        ></script>
+        <!-- Babel để chạy JSX -->
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <script type="text/babel">
+            const tasks = [
+                { id: 1, title: "Ăn sáng", isCompleted: true },
+                { id: 2, title: "Đi làm", isCompleted: false },
+                { id: 3, title: "Đi chơi", isCompleted: true },
+                { id: 4, title: "Đi ngủ", isCompleted: false },
+                { id: 5, title: "Học bài", isCompleted: true },
+            ];
+            function TaskList() {
+                return (
+                    <ul>
+                        {tasks.map((task) => (
+                            <li
+                                key={task.id}
+                                className={task.isCompleted ? "completed" : ""}
+                            >
+                                {task.title}
+                            </li>
+                        ))}
+                    </ul>
+                );
+            }
+
+            const root = ReactDOM.createRoot(document.getElementById("root"));
+            root.render(<TaskList />);
+        </script>
+    </body>
+</html>
